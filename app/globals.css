@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* 
+  @import qoidalari olib tashlandi, chunki shriftlar index.html faylida bor. 
+  Bu build xatoligini oldini oladi.
+*/
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: black;
+  color: #cbd5e1;
+  overflow: hidden;
+  margin: 0;
+  font-family: 'Metal Mania', serif;
 }
+
+.horror-font { font-family: 'Creepster', cursive; }
+.blood-font { font-family: 'Nosifer', cursive; }
+
+.bg-horror-bg {
+  background-image: url('https://images.unsplash.com/photo-1509248961158-e54f6934749c?q=80&w=2070&auto=format&fit=crop');
+  background-attachment: fixed;
+  filter: grayscale(0.2) contrast(1.8) brightness(0.2);
+}
+
+@keyframes slow-zoom {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+.animate-slow-zoom { animation: slow-zoom 40s infinite ease-in-out; }
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.15;
+}
+
+@keyframes lightning {
+  0%, 95%, 97%, 100% { opacity: 0; }
+  96%, 98% { opacity: 0.3; background: #fff; }
+}
+.lightning-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  animation: lightning 12s infinite;
+}
+
+@keyframes chainsaw-vibrate {
+  0% { transform: translate(2px, 2px) rotate(0deg); }
+  10% { transform: translate(-2px, -3px) rotate(-1deg); }
+  20% { transform: translate(-4px, 0px) rotate(1deg); }
+  30% { transform: translate(4px, 3px) rotate(0deg); }
+  40% { transform: translate(2px, -2px) rotate(1deg); }
+  50% { transform: translate(-2px, 3px) rotate(-1deg); }
+  60% { transform: translate(-4px, 2px) rotate(0deg); }
+  70% { transform: translate(4px, 2px) rotate(-1deg); }
+  80% { transform: translate(-2px, -2px) rotate(1deg); }
+  90% { transform: translate(2px, 3px) rotate(0deg); }
+  100% { transform: translate(2px, 2px) rotate(0deg); }
+}
+.animate-chainsaw { animation: chainsaw-vibrate 0.1s infinite linear; }
+
+@keyframes swing-axe {
+  0%, 100% { transform: rotate(-10deg); transform-origin: top left; }
+  50% { transform: rotate(15deg); transform-origin: top left; }
+}
+.animate-axe { animation: swing-axe 6s infinite ease-in-out; }
+
+@keyframes float-hook {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-40px) rotate(5deg); }
+}
+.animate-hook { animation: float-hook 7s infinite ease-in-out; }
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, transparent 10%, rgba(0,0,0,1) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.slashed {
+  position: relative;
+}
+.slashed::after {
+  content: '';
+  position: absolute;
+  left: -5%;
+  top: 50%;
+  width: 110%;
+  height: 8px;
+  background: #600;
+  box-shadow: 0 0 15px #f00;
+  transform: rotate(-2deg);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.blood-rain {
+  position: fixed;
+  top: -10%;
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(to bottom, transparent, #800);
+  pointer-events: none;
+  z-index: 55;
+  animation: rain-fall 4s infinite linear;
+}
+@keyframes rain-fall {
+  0% { transform: translateY(-100px); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
